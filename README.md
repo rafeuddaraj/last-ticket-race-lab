@@ -2,7 +2,7 @@
 
 Release a crowd of buyers at the same instant against a real PostgreSQL database and watch what happens to the last tickets. With the common "read the stock, check it, write the new value" code, 100 buyers fighting over 10 tickets all get a confirmation, and the database still says tickets are left. Then switch to one of four fixes and run the same crowd again.
 
-![Last Ticket Race Lab: 10 tickets, 100 buyers, 100 orders created, 8 tickets still showing in stock](docs/ui-naive.png)
+![Last Ticket Race Lab: 10 tickets, 100 buyers, 100 orders created, 9 tickets still showing in stock](docs/ui-naive.png)
 
 This lab accompanies the article [The Last Ticket Sold Twice: Race Conditions in Your Database, Proven and Fixed](https://www.rafeuddaraj.me/blog/race-conditions-last-ticket-sold-twice).
 
