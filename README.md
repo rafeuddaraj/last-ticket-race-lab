@@ -4,7 +4,7 @@ Release a crowd of buyers at the same instant against a real PostgreSQL database
 
 ![Last Ticket Race Lab: 10 tickets, 100 buyers, 100 orders created, 9 tickets still showing in stock](docs/ui-naive.png)
 
-This lab accompanies the article [The Last Ticket Sold Twice: Race Conditions in Your Database, Proven and Fixed](https://www.rafeuddaraj.me/blog/race-conditions-last-ticket-sold-twice).
+This lab accompanies the article [The Last Ticket Sold Twice: Database Race Conditions, Proven and Fixed](https://www.rafeuddaraj.me/blog/race-conditions-last-ticket-sold-twice).
 
 ## What you can see
 
