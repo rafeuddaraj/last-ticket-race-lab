@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Last Ticket Race Lab</title>
+  <meta name="description" content="Release a crowd of buyers at the same instant and watch a real PostgreSQL database oversell, then fix it four ways.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Last Ticket Race Lab</h1>
+    <p>Release a crowd of buyers at the same instant against a real PostgreSQL database. Watch who gets a ticket, who waits, and whether the shop sells more than it has.</p>
+  </header>
+
+  <main>
+    <section class="card controls" aria-label="Race settings">
+      <label>Strategy
+        <select id="strategy"></select>
+      </label>
+      <label>Tickets for sale
+        <input id="stock" type="number" min="1" max="1000" value="10">
+      </label>
+      <label>Buyers at once
+        <input id="buyers" type="number" min="1" value="100">
+      </label>
+      <label>Think time between read and write: <output id="thinkOut">0 ms</output>
+        <input id="thinkMs" type="range" min="0" max="200" step="5" value="0">
+      </label>
+      <label class="check"><input id="check" type="checkbox"> Add <code>CHECK (stock &gt;= 0)</code> to the table</label>
+      <div class="buttons">
+        <button id="run" type="button">Release the buyers</button>
+        <button id="compare" type="button" class="secondary">Compare every strategy</button>
+      </div>
+      <p id="sql" class="sql"></p>
+    </section>
+
+    <section class="stats" aria-live="polite">
+      <div class="stat"><span class="label">Tickets for sale</span><span id="sForSale" class="value">-</span></div>
+      <div class="stat"><span class="label">Orders created</span><span id="sOrders" class="value">-</span></div>
+      <div class="stat"><span class="label">Stock left in the database</span><span id="sStock" class="value">-</span></div>
+      <div class="stat" id="oversoldCard"><span class="label">Oversold</span><span id="sOversold" class="value">-</span></div>
+    </section>
+    <p id="details" class="details"></p>
+
+    <section class="card">
+      <h2>Every buyer, on one timeline</h2>
+      <p class="hint">One row per buyer. A bar starts when the buyer's request begins and ends when the database answers.</p>
+      <div class="legend">
+        <span><i class="sw sold"></i>got a ticket</span>
+        <span><i class="sw refused"></i>told "sold out"</span>
+        <span><i class="sw error"></i>rejected by the database</span>
+        <span><i class="sw retry"></i>needed retries</span>
+      </div>
+      <svg id="timeline" role="img" aria-label="Timeline of every buyer"></svg>
+    </section>
+
+    <section class="card">
+      <h2>Sessions waiting on a lock</h2>
+      <p class="hint">Sampled from <code>pg_stat_activity</code> and <code>pg_blocking_pids()</code> while the race runs.</p>
+      <svg id="locks" role="img" aria-label="Number of sessions waiting on a lock over time"></svg>
+    </section>
+
+    <section class="card">
+      <h2>Every strategy, same crowd</h2>
+      <div class="table-wrap">
+        <table id="compareTable">
+          <thead><tr><th>Strategy</th><th>For sale</th><th>Orders</th><th>Stock left</th><th>Oversold</th><th>Retries</th><th>Max waiting</th><th>Time</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Source and explanation: <a href="https://github.com/rafeuddaraj/last-ticket-race-lab">github.com/rafeuddaraj/last-ticket-race-lab</a></p>
+  </footer>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

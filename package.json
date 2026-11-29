@@ -1,0 +1,36 @@
+{
+  "name": "last-ticket-race-lab",
+  "version": "1.0.0",
+  "description": "See two buyers get the last ticket. A hands-on lab that reproduces race conditions in PostgreSQL, visualises them, and fixes them four ways.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Rafe Uddaraj (https://www.rafeuddaraj.me)",
+  "homepage": "https://github.com/rafeuddaraj/last-ticket-race-lab#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rafeuddaraj/last-ticket-race-lab.git"
+  },
+  "keywords": [
+    "race-condition",
+    "postgresql",
+    "mysql",
+    "concurrency",
+    "transactions",
+    "isolation-levels",
+    "locking",
+    "lost-update"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "bench": "node scripts/bench.js",
+    "step": "node scripts/step.js",
+    "mysql": "node scripts/mysql-vs-postgres.js"
+  },
+  "dependencies": {
+    "mysql2": "3.24.6",
+    "pg": "8.23.1"
+  }
+}
